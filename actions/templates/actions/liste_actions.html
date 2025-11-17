@@ -1,0 +1,62 @@
+{% extends "base.html" %} 
+{% block title %}Actions et Portfolio - {{ block.super }}{% endblock %}
+
+{% block header_title %}
+    ⭐ Le Portfolio du Photographe et les Actions à Commander
+{% endblock %}
+
+{% block content %}
+
+    <h2 class="mt-4 mb-4 text-center text-primary">Portfolio Réalisations</h2>
+    
+    {% if portfolio_images %}
+    <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+        {% for item in portfolio_images %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.titre }}" style="height: 250px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.titre }}</h5>
+                    {% if item.description %}
+                        <p class="card-text text-muted small">{{ item.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="alert alert-info text-center">Pas d'images de portfolio visibles actuellement.</p>
+    {% endif %}
+
+
+    <h2 class="mt-5 mb-4 text-center text-success">Actions Photoshop Disponibles</h2>
+    
+    {% if actions %}
+        <div class="row row-cols-1 g-4 mb-5">
+            {% for action in actions %}
+            <div class="col">
+                <div class="card border-success shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h3 class="card-title text-success">{{ action.nom }}</h3>
+                                <p class="card-text text-muted">{{ action.description|linebreaksbr }}</p>
+                            </div>
+                            <div class="text-end">
+                                <h4 class="text-danger fw-bold mb-3">{{ action.prix|floatformat:0 }} F CFA</h4>
+                                <a href="{% url 'actions:commander' pk=action.pk %}" class="btn btn-primary btn-lg">
+                                    Commander
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="alert alert-warning text-center">Aucune action n'est actuellement disponible à la commande.</p>
+    {% endif %}
+
+{% endblock %}

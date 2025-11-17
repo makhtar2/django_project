@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load widget_tweaks %} {# ... autres blocs de template ... #}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg p-4 mb-4">
+                {# ... autres éléments ... #}
+                
+                <form method="post">
+                    {% csrf_token %} 
+                    
+                    <h5 class="mb-3 text-primary">Informations et Choix du Canal</h5>
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label for="{{ field.id_for_label }}" class="form-label fw-bold">{{ field.label }}</label>
+                            
+                            {% render_field field class="form-control" %} 
+
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="alert alert-danger mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            Continuer la Commande et la Redirection
+                        </button>
+                        {# ... autres boutons ... #}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

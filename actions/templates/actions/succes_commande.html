@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Statut de la Commande - {{ commande.id_commande }}{% endblock %}
+
+{% block header_title %}
+    {% if statut_paye %}
+        ✅ Commande Confirmée !
+    {% else %}
+        ⏳ Suivi de la Commande
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-7">
+            
+            <div class="card shadow-lg p-4 mb-4 
+                {% if statut_paye %} border-success {% else %} border-warning {% endif %}">
+                
+                <div class="card-body text-center">
+                    {% if statut_paye %}
+                        <h2 class="card-title text-success mb-4">Paiement Réussi !</h2>
+                    {% else %}
+                        <h2 class="card-title text-warning mb-4">Commande en Attente de Finalisation</h2>
+                    {% endif %}
+                    
+                    <p class="lead" style="border: 1px solid #ddd; padding: 15px; background-color: #f0f8ff;">
+                        {{ message }}
+                    </p>
+                    
+                    <hr class="my-4">
+
+                    <h5 class="text-primary mb-3">Détails de la Commande</h5>
+                    
+                    <ul class="list-group list-group-flush text-start mb-4">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Action :</strong> 
+                            <span>{{ commande.action_commandee.nom }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Montant :</strong> 
+                            <span class="fw-bold text-danger">{{ commande.montant|floatformat:0 }} F CFA</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Option choisie :</strong> 
+                            <span>{{ option_commande }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Statut du Paiement :</strong> 
+                            <span class="fw-bold {% if statut_paye %}text-success{% else %}text-warning{% endif %}">
+                                {{ commande.get_statut_paiement_display }}
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between small text-muted">
+                            <strong>ID Commande :</strong> 
+                            <code class="text-dark">{{ commande.id_commande }}</code>
+                        </li>
+                    </ul>
+
+                    <p class="mt-4">Merci pour votre confiance. Nous allons traiter votre demande !</p>
+                    
+                    <a href="{% url 'actions:liste' %}" class="btn btn-outline-primary mt-3">
+                        Commander une autre action
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
